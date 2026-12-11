@@ -1,5 +1,5 @@
 /* =========================================================================
-   Adhivishnu M - Portfolio Main Script
+   Mayur Hiware - Portfolio Main Script
    GSAP + ScrollTrigger Powered Smooth Animations & Interactions
    ========================================================================= */
 
@@ -160,14 +160,14 @@
       menu.className = 'fixed inset-0 z-50 flex flex-col overflow-y-auto bg-night text-cream hidden';
       menu.innerHTML = `
         <div class="wrap flex h-16 items-center justify-between">
-          <span class="text-[15px] font-medium uppercase tracking-[0.14em]">Adhivishnu&nbsp;M</span>
-          <button type="button" aria-label="Close menu" id="close-site-menu" class="flex h-11 w-11 items-center justify-center rounded-full bg-grass text-ink">
+          <span class="text-[15px] font-medium uppercase tracking-[0.14em]">Mayur&nbsp;Hiware</span>
+          <button type="button" aria-label="Close menu" id="close-site-menu" class="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-white">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
         <nav aria-label="Menu" class="wrap flex grow flex-col justify-center py-12">
           <ol role="list">
-            <li class="border-b border-night-soft"><a href="#work" class="group flex items-baseline gap-5 py-4"><span class="t-micro tnum text-fog">01</span><span class="t-heading font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2">Work</span><span class="t-sm ml-auto text-fog">15 projects</span></a></li>
+            <li class="border-b border-night-soft"><a href="#work" class="group flex items-baseline gap-5 py-4"><span class="t-micro tnum text-fog">01</span><span class="t-heading font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2">Work</span><span class="t-sm ml-auto text-fog">6 projects</span></a></li>
             <li class="border-b border-night-soft"><a href="#method" class="group flex items-baseline gap-5 py-4"><span class="t-micro tnum text-fog">02</span><span class="t-heading font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2">Method</span><span class="t-sm ml-auto text-fog">How I build</span></a></li>
             <li class="border-b border-night-soft"><a href="#skills" class="group flex items-baseline gap-5 py-4"><span class="t-micro tnum text-fog">03</span><span class="t-heading font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2">Skills</span><span class="t-sm ml-auto text-fog">The toolbox</span></a></li>
             <li class="border-b border-night-soft"><a href="#honors" class="group flex items-baseline gap-5 py-4"><span class="t-micro tnum text-fog">04</span><span class="t-heading font-medium tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-2">Recognition</span><span class="t-sm ml-auto text-fog">6 competition podiums</span></a></li>
@@ -176,11 +176,11 @@
           </ol>
         </nav>
         <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pb-10">
-          <a href="mailto:adhivishnu.m@gmail.com" class="pill bg-white text-ink">adhivishnu.m@gmail.com <span class="h-2 w-2 rounded-full bg-sky"></span></a>
+          <a href="mailto:mayurhiware01@gmail.com" class="pill bg-white text-ink">mayurhiware01@gmail.com <span class="h-2 w-2 rounded-full bg-sky"></span></a>
           <p class="t-micro text-fog">
-            <a href="https://github.com/adhivishnuM" target="_blank" rel="noopener noreferrer" class="u-link">GitHub</a> &middot;
-            <a href="https://www.linkedin.com/in/adhi-vishnu-84b161371" target="_blank" rel="noopener noreferrer" class="u-link">LinkedIn</a> &middot;
-            <a href="https://www.instagram.com/adihvishnu" target="_blank" rel="noopener noreferrer" class="u-link">Instagram</a>
+            <a href="https://github.com/mayurhiware79" target="_blank" rel="noopener noreferrer" class="u-link">GitHub</a> &middot;
+            <a href="https://www.linkedin.com/in/mayur-hiware/" target="_blank" rel="noopener noreferrer" class="u-link">LinkedIn</a> &middot;
+            <a href="https://www.instagram.com/mayurhiware79/" target="_blank" rel="noopener noreferrer" class="u-link">Instagram</a>
           </p>
         </div>
       `;
@@ -806,7 +806,7 @@
      Copy-email button in the contact section
      ------------------------------------------------------------------------- */
   function initCopyEmail() {
-    const EMAIL = 'adhivishnu.m@gmail.com';
+    const EMAIL = 'mayurhiware01@gmail.com';
     const btn = document.querySelector('button[aria-label="Copy email address"]');
     if (!btn) return;
     const status = btn.parentElement && btn.parentElement.querySelector('[aria-live]');
