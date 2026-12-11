@@ -12,9 +12,11 @@
     <link rel="stylesheet" href="css/achievements-stack.css">
     <link rel="stylesheet" href="css/tech-stack.css">
     <link rel="stylesheet" href="css/polish.css">
+    <link rel="stylesheet" href="css/profile-section.css">
     <meta name="theme-color" content="#1e201b">
     <meta name="next-size-adjust" content="">
     <title>Mayur Hiware &dash; Full-Stack Developer</title>
+    <link rel="icon" type="image/png" href="images/peocock_logo.png">
     <meta name="description"
         content="Final-year CS engineer and full-stack developer from Parbhani, Maharashtra. I build AI-powered products, hackathon winners, and full-stack applications.">
 
@@ -50,9 +52,13 @@
         type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mayur Hiware","jobTitle":"Full-Stack Developer","address":{"@type":"PostalAddress","addressLocality":"Parbhani","addressCountry":"IN"},"email":"mailto:mayurhiware01@gmail.com","url":"https://github.com/mayurhiware79","sameAs":["https://github.com/mayurhiware79","https://www.linkedin.com/in/mayur-hiware","https://leetcode.com/u/TheEnigmaSoul_12"]}</script>
     <div>
         <header class="fixed inset-x-0 top-0 z-40 transition-colors duration-500" style="color:var(--dock-fg)">
-            <div class="wrap flex h-16 items-center justify-between"><a href="#top" data-nav-in="true"
-                    aria-label="Mayur Hiware &mdash; top of page"
-                    class="text-[15px] font-medium uppercase tracking-[0.14em]">Mayur&nbsp;Hiware</a>
+            <div class="wrap flex h-16 items-center justify-between">
+                <a href="#top" data-nav-in="true" aria-label="Mayur Hiware &mdash; top of page"
+                    class="flex items-center gap-2 text-[15px] font-medium uppercase tracking-[0.14em]">
+                    <img src="images/peocock_logo.png" alt="Peocock Logo"
+                        style="width: 32px; height: 32px; object-fit: contain;">
+                    <span>Mayur&nbsp;Hiware</span>
+                </a>
                 <nav aria-label="Site" class="hidden md:block">
                     <ul class="flex items-center gap-8" role="list">
                         <li data-nav-in="true"><a href="#work"
@@ -2021,90 +2027,78 @@
                             d="M0 90 L0 52 C 120 12 240 12 360 44 C 480 76 600 76 720 44 C 840 12 960 12 1080 44 C 1200 76 1320 76 1440 48 L1440 90 Z"
                             fill="var(--color-cream)"></path>
                     </svg></div>
-                <section id="about" aria-label="About" class="band scroll-mt-16">
-                    <div class="wrap grid grid-cols-1 gap-y-14 lg:grid-cols-[1.4fr_1fr] lg:gap-x-20">
-                        <div>
-                            <p data-pop="true" class="t-micro flex items-center gap-2.5"><span
-                                    class="h-2 w-2 rounded-full bg-grass" aria-hidden="true"></span>About</p>
-                            <h2 data-split="true" class="t-heading mt-6 max-w-[24ch]">Final-year B.Tech CSE student at
-                                KIT's College, Kolhapur. AI Software Developer Intern at 2ndRank. CGPA 9.13/10,
-                                graduating 2027.</h2><svg viewbox="0 0 240 26" fill="none" aria-hidden="true"
-                                preserveaspectratio="none" class="mt-4 h-[14px] w-[min(200px,40vw)]">
-                                <path
-                                    d="M6 16 C 26 4, 44 22, 64 13 C 84 4, 100 22, 120 13 C 140 4, 156 22, 176 13 C 196 4, 214 20, 234 11"
-                                    stroke="var(--color-coral)" stroke-width="7" stroke-linecap="round"></path>
-                            </svg>
-                        </div>
+                <section id="about" aria-label="About" class="profile-section">
+                    <!-- Decorative Elements -->
+                    <div class="profile-decoration circle-1"></div>
+                    <div class="profile-decoration circle-2"></div>
 
-                        <!-- Profile Photo + Experience List -->
-                        <div class="about-right-col">
-                            <!-- Profile Card -->
-                            <div data-fade="true" class="about-profile-card">
-                                <div class="about-profile-media">
+                    <div class="profile-container">
+                        <div class="profile-layout">
+                            <!-- Left Side - Large Profile Picture -->
+                            <div class="profile-picture-card profile-animate">
+                                <div class="profile-picture-inner">
                                     <img src="images/2324000859_Mayur_Munjaji_Hiware.png"
-                                        alt="Mayur Hiware - Full Stack Developer" width="300" height="400"
-                                        class="about-profile-img">
+                                        alt="Mayur Hiware - Full Stack Developer" class="profile-picture-img">
                                 </div>
-                                <div class="about-profile-meta">
-                                    <p class="t-micro about-profile-badge">
-                                        <span class="h-2 w-2 rounded-full bg-grass shrink-0" aria-hidden="true"></span>
-                                        <span>AI Software Dev Intern</span>
-                                    </p>
-                                    <p class="about-profile-name">Mayur Hiware</p>
-                                    <p class="t-sm text-stone">B.Tech CSE &middot; 9.13 CGPA</p>
-                                    <p class="t-micro about-profile-loc text-stone">Parbhani &middot; Kolhapur, IN</p>
+                                <!-- Logo Badge -->
+                                <div class="profile-logo-badge">
+                                    <img src="images/peocock_logo.png" alt="Peocock Logo">
                                 </div>
                             </div>
 
-                            <!-- Experience List -->
-                            <ul data-ledger="true" class="flex flex-col" role="list">
-                                <li class="overflow-hidden border-t border-ink/15 last:border-b">
-                                    <div data-ledger-in="true" class="flex items-baseline gap-x-6 py-5">
-                                        <div class="min-w-0">
-                                            <p class="t-label">2ndRank &middot; AI Software Developer Intern</p>
-                                            <p class="t-sm mt-0.5 text-stone">Current role</p>
-                                        </div><span
-                                            class="t-micro tnum ml-auto shrink-0 whitespace-nowrap text-stone">2026</span>
+                            <!-- Right Side - Information Cards -->
+                            <div class="profile-info">
+                                <!-- Header Card with Current Role -->
+                                <div class="profile-header profile-animate">
+                                    <div class="profile-title">
+                                        <span class="profile-rank-badge">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2">
+                                                <path
+                                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                            </svg>
+                                            2nd Rank
+                                        </span>
                                     </div>
-                                </li>
-                                <li class="overflow-hidden border-t border-ink/15 last:border-b">
-                                    <div data-ledger-in="true" class="flex items-baseline gap-x-6 py-5">
-                                        <div class="min-w-0">
-                                            <p class="t-label">B.Tech CS Engineering &middot; KIT&rsquo;s COE, Kolhapur
-                                            </p>
-                                            <p class="t-sm mt-0.5 text-stone">9.13 CGPA</p>
-                                        </div><span
-                                            class="t-micro tnum ml-auto shrink-0 whitespace-nowrap text-stone">2023&ndash;2027</span>
+                                    <h3 class="profile-role">AI Software Developer Intern</h3>
+                                    <p class="profile-role-desc">Current role · 2026</p>
+                                </div>
+
+                                <!-- Education Featured Card -->
+                                <div class="credential-card education-featured profile-animate">
+                                    <span class="credential-year">2023–2027</span>
+                                    <h4 class="credential-title">B.Tech CS Engineering</h4>
+                                    <p class="credential-org">KIT's COE, Kolhapur</p>
+                                    <p class="credential-org credential-highlight">9.13 CGPA</p>
+                                </div>
+
+                                <!-- Certifications Grid -->
+                                <div class="credentials-grid">
+                                    <div class="credential-card profile-animate">
+                                        <span class="credential-year">2024</span>
+                                        <h4 class="credential-title">Web Full Stack Developer</h4>
+                                        <p class="credential-org">AICTE EduSkills</p>
+                                        <p class="credential-org" style="font-size: 12px; opacity: 0.8;">Virtual
+                                            Internship</p>
                                     </div>
-                                </li>
-                                <li class="overflow-hidden border-t border-ink/15 last:border-b">
-                                    <div data-ledger-in="true" class="flex items-baseline gap-x-6 py-5">
-                                        <div class="min-w-0">
-                                            <p class="t-label">AICTE EduSkills &middot; Web Full Stack Developer</p>
-                                            <p class="t-sm mt-0.5 text-stone">Virtual Internship</p>
-                                        </div><span
-                                            class="t-micro tnum ml-auto shrink-0 whitespace-nowrap text-stone">2024</span>
+
+                                    <div class="credential-card profile-animate">
+                                        <span class="credential-year">2025</span>
+                                        <h4 class="credential-title">Cloud Infrastructure</h4>
+                                        <p class="credential-org">Oracle Certified</p>
+                                        <p class="credential-org" style="font-size: 12px; opacity: 0.8;">Generative AI
+                                            Professional</p>
                                     </div>
-                                </li>
-                                <li class="overflow-hidden border-t border-ink/15 last:border-b">
-                                    <div data-ledger-in="true" class="flex items-baseline gap-x-6 py-5">
-                                        <div class="min-w-0">
-                                            <p class="t-label">Oracle &middot; Cloud Infrastructure Certified</p>
-                                            <p class="t-sm mt-0.5 text-stone">Generative AI Professional</p>
-                                        </div><span
-                                            class="t-micro tnum ml-auto shrink-0 whitespace-nowrap text-stone">2025</span>
+
+                                    <div class="credential-card profile-animate">
+                                        <span class="credential-year">2024</span>
+                                        <h4 class="credential-title">UX Design Foundations</h4>
+                                        <p class="credential-org">Google x Coursera</p>
+                                        <p class="credential-org" style="font-size: 12px; opacity: 0.8;">Certification
+                                        </p>
                                     </div>
-                                </li>
-                                <li class="overflow-hidden border-t border-ink/15 last:border-b">
-                                    <div data-ledger-in="true" class="flex items-baseline gap-x-6 py-5">
-                                        <div class="min-w-0">
-                                            <p class="t-label">Google x Coursera &middot; UX Design Foundations</p>
-                                            <p class="t-sm mt-0.5 text-stone">Certification</p>
-                                        </div><span
-                                            class="t-micro tnum ml-auto shrink-0 whitespace-nowrap text-stone">2024</span>
-                                    </div>
-                                </li>
-                            </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="wrap mt-16">
@@ -2206,10 +2200,13 @@
                     </svg>
                     <div class="bg-sun pb-[max(28px,env(safe-area-inset-bottom))] pt-10 text-ink">
                         <div class="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-                            <p data-pop="true" class="flex items-center gap-3"><span
-                                    class="flex h-10 w-10 items-center justify-center rounded-[14px] bg-white"><span
-                                        class="h-4 w-4 rounded-full bg-grass" aria-hidden="true"></span></span><span
-                                    class="t-label">Mayur Hiware</span></p>
+                            <p data-pop="true" class="flex items-center gap-3">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-[14px] bg-white p-1">
+                                    <img src="images/peocock_logo.png" alt="Peocock Logo"
+                                        style="width: 100%; height: 100%; object-fit: contain;">
+                                </span>
+                                <span class="t-label">Mayur Hiware</span>
+                            </p>
                             <ul data-pop="true" data-pop-order="1" class="flex flex-wrap items-center gap-x-6 gap-y-2"
                                 role="list">
                                 <li><a href="#work" class="u-link t-sm">Work</a></li>
