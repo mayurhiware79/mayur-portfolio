@@ -1,0 +1,634 @@
+/* ========================================
+   MOBILE OPTIMIZATIONS
+   Complete mobile UX enhancements for portfolio
+   ======================================== */
+
+/* ===== 1. SAFE AREAS & VIEWPORT ===== */
+/* Respect device safe areas (notches, home indicator) */
+:root {
+    /* Enhanced safe area support */
+    --safe-top: max(20px, env(safe-area-inset-top));
+    --safe-bottom: max(28px, env(safe-area-inset-bottom));
+    --safe-left: env(safe-area-inset-left);
+    --safe-right: env(safe-area-inset-right);
+
+    /* Mobile-optimized spacing */
+    --mobile-gutter: clamp(16px, 5vw, 24px);
+    --touch-target-min: 44px;
+
+    /* Performance-optimized transitions */
+    --mobile-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure full viewport coverage on mobile */
+html {
+    /* Prevent iOS Safari bottom bar issues */
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+}
+
+body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+}
+
+/* ===== 2. HEADER & NAVIGATION ===== */
+/* Fixed header with safe area support */
+header {
+    padding-top: var(--safe-top);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(245, 241, 228, 0.92);
+}
+
+@supports not (backdrop-filter: blur(12px)) {
+    header {
+        background: rgba(245, 241, 228, 0.98);
+    }
+}
+
+/* Mobile hamburger menu - larger touch target with custom styling */
+@media (max-width: 768px) {
+
+    /* Keep burger icon on the right end */
+    header .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        position: relative;
+    }
+
+    /* Force nav to be hidden on mobile */
+    header nav {
+        display: none !important;
+    }
+
+    header button[aria-label="Open menu"] {
+        min-width: 44px;
+        min-height: 44px;
+        position: absolute;
+        right: var(--mobile-gutter, 16px);
+        border-radius: 8px;
+        transition: background-color 200ms ease;
+        z-index: 10;
+        /* Absolute positioning to guarantee right placement */
+    }
+
+    header button[aria-label="Open menu"]:hover {
+        background-color: rgba(142, 212, 98, 0.1);
+    }
+
+    header button[aria-label="Open menu"]:active {
+        background-color: rgba(142, 212, 98, 0.2);
+    }
+
+    /* Custom menu icon styling */
+    header button[aria-label="Open menu"] svg {
+        stroke-width: 2px;
+        transition: transform 200ms ease;
+    }
+
+    header button[aria-label="Open menu"]:active svg {
+        transform: scale(0.95);
+    }
+
+    /* Expand tap area beyond visual button */
+    header button[aria-label="Open menu"]::before {
+        content: '';
+        position: absolute;
+        inset: -8px;
+    }
+}
+
+/* ===== 3. TOUCH TARGETS & INTERACTIONS ===== */
+/* All interactive elements meet 44pt minimum */
+a,
+button,
+[role="button"] {
+    min-height: 44px;
+    padding: 12px 16px;
+    /* Expand visual tap area where needed */
+}
+
+/* Smaller decorative links get expanded hit areas */
+a.t-micro,
+.pill {
+    position: relative;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Visual tap feedback */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Mobile-specific tap states */
+    a:active,
+    button:active,
+    [role="button"]:active {
+        opacity: 0.7;
+        transform: scale(0.98);
+        transition: transform 100ms, opacity 100ms;
+    }
+
+    /* Card press states */
+    [data-card]:active {
+        transform: translateY(2px) !important;
+    }
+}
+
+/* Remove hover effects on touch devices */
+@media (hover: none) {
+
+    .hover\:opacity-100:hover,
+    .hover\:border-cream:hover,
+    .hover\:-translate-y-1\.5:hover {
+        /* Reset hover styles for touch */
+        opacity: inherit;
+        border-color: inherit;
+        transform: none;
+    }
+}
+
+/* ===== 4. TYPOGRAPHY & READABILITY ===== */
+/* Dynamic Type support for iOS accessibility */
+@media screen and (max-width: 768px) {
+
+    /* Readable font sizes on small screens */
+    .t-display {
+        font-size: clamp(2.5rem, 10vw, 5.5rem);
+        line-height: 1;
+    }
+
+    .t-heading-lg {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+    }
+
+    .t-heading {
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    .t-body {
+        font-size: clamp(16px, 4vw, 18px);
+        line-height: 1.6;
+    }
+
+    .t-micro {
+        font-size: clamp(12px, 3vw, 14px);
+    }
+
+    /* Better line length for mobile */
+    p,
+    .t-body {
+        max-width: 65ch;
+    }
+}
+
+/* Text selection on touch devices */
+*:not(input):not(textarea) {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+span,
+label {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* ===== 5. PROJECT CAROUSEL ===== */
+@media screen and (max-width: 768px) {
+
+    /* Horizontal scroll with snap points */
+    [data-reel] {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+        padding-left: var(--mobile-gutter);
+        padding-right: var(--mobile-gutter);
+    }
+
+    [data-card] {
+        scroll-snap-align: center;
+        scroll-margin-left: var(--mobile-gutter);
+    }
+
+    /* Smooth momentum scrolling */
+    [data-reel]::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Card sizing for mobile */
+    [data-card]>a {
+        width: min(85vw, 400px);
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+}
+
+/* ===== 6. ANIMATIONS & PERFORMANCE ===== */
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Disable GSAP animations */
+    [data-gsap] {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    /* Stop parallax */
+    [data-letters],
+    [data-letter-row] {
+        animation: none !important;
+    }
+
+    /* Disable deck spin */
+    .deck-ring {
+        animation: none !important;
+    }
+}
+
+/* GPU-accelerated transforms for smooth scrolling */
+[data-reel],
+[data-card],
+.deck-card {
+    will-change: transform;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Optimize heavy animations for mobile */
+@media screen and (max-width: 768px) {
+
+    /* Reduce animation complexity */
+    [data-letters] {
+        opacity: 0.3;
+    }
+
+    [data-letter-row] {
+        animation-duration: 60s !important;
+    }
+
+    /* Simplify 3D deck on mobile */
+    .deck-stage {
+        perspective: none;
+    }
+
+    .deck-ring {
+        animation-duration: 80s !important;
+    }
+
+    /* Make deck BIGGER on mobile for better visibility */
+    .deck {
+        --deck-r: clamp(380px, 75vw, 600px) !important;
+        --deck-w: calc(var(--deck-r) * 0.28) !important;
+        height: calc(var(--deck-w) * 1.5) !important;
+        margin-top: 24px;
+        margin-bottom: 32px;
+    }
+
+    .deck-card {
+        width: var(--deck-w);
+    }
+
+    /* Increase card border radius for mobile */
+    .deck-card img {
+        border-radius: 12px !important;
+    }
+}
+
+/* ===== 7. FORM INPUTS & FOCUS ===== */
+/* Prevent zoom on input focus */
+input,
+textarea,
+select {
+    font-size: 16px !important;
+    /* iOS requires 16px to prevent autozoom */
+}
+
+/* Enhanced focus indicators for accessibility */
+*:focus-visible {
+    outline: 3px solid var(--color-grass);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-grass);
+    color: var(--color-ink);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    z-index: 9999;
+    transition: top 0.2s;
+}
+
+.skip-link:focus {
+    top: var(--safe-top);
+}
+
+/* ===== 8. SOCIAL SIDEBAR ===== */
+@media screen and (max-width: 768px) {
+    .social-sidebar {
+        /* Move to bottom for mobile */
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        padding: 16px var(--mobile-gutter);
+        padding-bottom: var(--safe-bottom);
+        background: rgba(245, 241, 228, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 -2px 12px rgba(30, 32, 27, 0.1);
+        z-index: 50;
+    }
+
+    .social-sidebar ul {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .social-sidebar li {
+        flex: 1;
+        max-width: 60px;
+    }
+
+    .social-sidebar a {
+        min-height: 48px;
+        min-width: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .social-sidebar svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* ===== 9. SPACING & LAYOUT ===== */
+@media screen and (max-width: 768px) {
+
+    /* Mobile-optimized gutters */
+    .wrap {
+        padding-inline: var(--mobile-gutter);
+    }
+
+    /* Reduce vertical spacing on mobile */
+    .band {
+        padding-block: clamp(48px, 8vh, 80px);
+    }
+
+    /* Section spacing */
+    section {
+        padding-bottom: calc(var(--safe-bottom) + 80px);
+        /* Account for social sidebar at bottom */
+    }
+
+    /* Last section gets extra bottom padding */
+    section:last-of-type {
+        padding-bottom: calc(var(--safe-bottom) + 120px);
+    }
+}
+
+/* ===== 10. PERFORMANCE HINTS ===== */
+/* Optimize images */
+img {
+    content-visibility: auto;
+    /* Lazy render off-screen images */
+}
+
+/* Contain layout shifts */
+[data-card] img,
+.deck-card img {
+    contain: layout style paint;
+}
+
+/* ===== 11. ORIENTATION SUPPORT ===== */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+
+    /* Landscape-specific adjustments */
+    .t-display {
+        font-size: clamp(2rem, 8vw, 4rem);
+    }
+
+    .band {
+        padding-block: clamp(32px, 6vh, 60px);
+    }
+
+    /* Reduce card heights in landscape */
+    [data-card]>a {
+        height: 50vh;
+    }
+}
+
+/* ===== 12. LOADING STATES ===== */
+/* Prevent layout shift during font loading */
+@font-face {
+    font-display: swap;
+}
+
+/* Loading spinner for async content */
+[data-loading] {
+    position: relative;
+}
+
+[data-loading]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== 13. ACCESSIBILITY ENHANCEMENTS ===== */
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    * {
+        border-width: 2px !important;
+    }
+
+    *:focus-visible {
+        outline-width: 4px !important;
+    }
+}
+
+/* Dark mode adjustments for mobile */
+@media (prefers-color-scheme: dark) {
+    header {
+        background: rgba(30, 32, 27, 0.92);
+    }
+
+    .social-sidebar {
+        background: rgba(30, 32, 27, 0.95);
+    }
+}
+
+/* ===== 14. SCROLL BEHAVIOR ===== */
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Snap scrolling for work section */
+@media screen and (max-width: 768px) {
+    #work {
+        scroll-snap-type: y proximity;
+    }
+}
+
+/* ===== 15. GESTURE SUPPORT ===== */
+/* Swipe indicators for carousel */
+@media screen and (max-width: 768px) {
+    [data-reel]::before {
+        content: 'Swipe to explore →';
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(142, 212, 98, 0.9);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-ink);
+        z-index: 10;
+        pointer-events: none;
+        animation: swipe-hint 2s ease-in-out infinite;
+    }
+
+    /* Hide hint after interaction */
+    [data-reel]:has(:active)::before,
+    [data-reel].scrolled::before {
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+}
+
+@keyframes swipe-hint {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateX(-40%) translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* ===== 16. PULL-TO-REFRESH PREVENTION ===== */
+/* Prevent accidental pull-to-refresh */
+body {
+    overscroll-behavior-y: contain;
+}
+
+/* ===== 17. TEXT RENDERING ===== */
+/* Optimize text rendering on mobile */
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 18. BUTTON OPTIMIZATIONS ===== */
+@media screen and (max-width: 768px) {
+
+    /* Make all buttons touch-friendly */
+    .pill,
+    [data-ship-link],
+    [data-agent-chip] {
+        min-height: 44px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* Navigation buttons */
+    [data-nav-in] a {
+        padding: 12px 16px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* ===== 19. MODAL & OVERLAY SUPPORT ===== */
+/* Future-proofing for modals */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 32, 27, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    padding: var(--safe-top) var(--safe-left) var(--safe-bottom) var(--safe-right);
+}
+
+/* ===== 20. PRINT OPTIMIZATION ===== */
+@media print {
+
+    .social-sidebar,
+    header button,
+    [data-nav-in],
+    .skip-link {
+        display: none !important;
+    }
+
+    * {
+        background: white !important;
+        color: black !important;
+    }
+}
