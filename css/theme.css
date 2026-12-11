@@ -1,0 +1,761 @@
+/* =========================================================================
+   Theme layer — blue gradient hero + square social sidebar
+   Loaded after the base stylesheets so it overrides them cleanly.
+   ========================================================================= */
+
+/* ---------- Hero: enhanced blue gradient with honeycomb texture ---------- */
+.hero-gradient {
+  background: linear-gradient(135deg, #2c4a8a 0%, #3d5fa0 20%, #5271ba 40%, #6b8ed9 65%, #5271ba 85%, #3d5fa0 100%);
+  background-size: 300% 300%;
+  animation: hero-gradient-shift 18s ease-in-out infinite;
+  color: #fff;
+  position: relative;
+}
+
+.hero-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(30deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+    linear-gradient(30deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%),
+    linear-gradient(60deg, rgba(255, 255, 255, 0.06) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+    linear-gradient(60deg, rgba(255, 255, 255, 0.06) 25%, transparent 25.5%, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+  background-size: 80px 140px;
+  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+}
+
+.hero-gradient>* {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes hero-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  33% {
+    background-position: 100% 50%;
+  }
+
+  66% {
+    background-position: 50% 100%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Subtle floating particles effect */
+.hero-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(107, 142, 217, 0.1) 0%, transparent 50%);
+  animation: hero-particles 20s ease-in-out infinite;
+}
+
+@keyframes hero-particles {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-20px);
+  }
+}
+
+/* White type on the blue hero */
+.hero-gradient h1 {
+  color: #fff;
+}
+
+.hero-gradient .hero-sub {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-gradient .hero-tag {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-gradient .hero-count {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* The deck's edge fade used a solid green veil; on the gradient hero it is
+   replaced by a mask so the cards fade out to transparent instead. */
+.hero-gradient .deck-veil {
+  display: none;
+}
+
+.hero-gradient .deck {
+  --deck-fade: calc(var(--deck-w) * 1.5);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--deck-fade), #000 calc(100% - var(--deck-fade)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--deck-fade), #000 calc(100% - var(--deck-fade)), transparent 100%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-position: 0 50%;
+  mask-position: 0 50%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- Header: white while over the hero, normal elsewhere ---------- */
+html.on-hero body>div>header {
+  color: #fff !important;
+}
+
+/* ---------- Square stacked social sidebar ---------- */
+.social-sidebar {
+  position: fixed;
+  left: 16px;
+  top: 38%;
+  z-index: 50;
+  display: none;
+  transform: translateY(-50%);
+  color: var(--dock-fg, #2c2e2a);
+  transition: color 0.4s ease;
+}
+
+html.on-hero .social-sidebar {
+  color: #fff;
+}
+
+@media (min-width: 1200px) {
+  .social-sidebar {
+    display: block;
+  }
+}
+
+.social-sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-sidebar a {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer effect on hover */
+.social-sidebar a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.social-sidebar a:hover::before {
+  left: 100%;
+}
+
+html.on-hero .social-sidebar a {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.social-sidebar a:hover,
+.social-sidebar a:focus-visible {
+  background: #fff;
+  border-color: #fff;
+  color: #5271ba;
+  transform: translateY(-4px) scale(1.08);
+  outline: none;
+  box-shadow: 0 8px 20px rgba(82, 113, 186, 0.3);
+}
+
+.social-sidebar svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient {
+    animation: none;
+  }
+
+  .social-sidebar,
+  .social-sidebar a {
+    transition: none;
+  }
+}
+
+/* Animated scroll indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 10;
+  animation: fade-in-up 1s ease 1.5s both;
+}
+
+.hero-scroll-indicator__mouse {
+  width: 24px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero-scroll-indicator__wheel {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  animation: scroll-wheel 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-height: 700px) {
+  .hero-scroll-indicator {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient::after {
+    animation: none;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
+
+  .social-sidebar a::before {
+    transition: none;
+  }
+}
+
+/* Enhanced Project Cards */
+[data-card] a {
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-card] a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 2px;
+  background: linear-gradient(135deg, transparent, rgba(82, 113, 186, 0.3), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-card] a:hover::before {
+  opacity: 1;
+}
+
+[data-card] a:hover {
+  box-shadow: 0 20px 40px rgba(82, 113, 186, 0.2), 0 8px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px) scale(1.02) !important;
+}
+
+[data-card] a:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+
+[data-card] img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
+}
+
+/* Smooth color transitions for letter rows */
+[data-letter-row] {
+  transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.15;
+}
+
+/* Enhanced pills/buttons */
+.pill {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.pill:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(142, 212, 98, 0.3);
+}
+
+/* Stats counter rings with enhanced animation */
+[data-ring] path {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw-ring 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes draw-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Enhanced station badges on method road */
+[data-station] {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-station]:hover {
+  transform: translate(-50%, -50%) scale(1.08) !important;
+  box-shadow: 0 8px 24px rgba(142, 212, 98, 0.3);
+  z-index: 10;
+}
+
+/* Skill chips with hover effect */
+[data-agent-chip] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+[data-agent-chip]:hover {
+  background: rgba(142, 212, 98, 0.15);
+  transform: translateY(-2px);
+}
+
+[data-agent-chip]:hover .h-1\.5 {
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.7;
+  }
+}
+
+/* Better focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #5271ba;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pill:focus-visible {
+  outline-color: #8ed462;
+}
+
+/* Loading performance: will-change hints */
+[data-hero-stage],
+[data-reel],
+[data-road],
+.hero-gradient {
+  will-change: transform, opacity;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-card] a,
+  [data-station],
+  [data-agent-chip],
+  .pill,
+  [data-ring] path {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+   Layout Fixes - Prevent Overlapping Issues
+   ============================================================================ */
+
+/* Ensure sections don't overlap */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero section should be behind content */
+.hero-gradient {
+  z-index: 0;
+}
+
+/* Content sheet on top of hero */
+.sheet {
+  position: relative;
+  z-index: 2;
+}
+
+/* Social sidebar should be above everything except modals */
+.social-sidebar {
+  z-index: 50;
+}
+
+/* Header should be on top */
+header {
+  z-index: 40;
+}
+
+/* Work section letter rows stay in background */
+[data-letters] {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Work reel cards on top of letters */
+[data-reel] {
+  z-index: 10;
+  position: relative;
+}
+
+/* Scroll indicator should not interfere with content */
+.hero-scroll-indicator {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Progress bar on top of everything except modals */
+.reading-progress {
+  z-index: 9998;
+}
+
+/* Custom cursor on absolute top */
+.custom-cursor {
+  z-index: 9999;
+}
+
+/* Prevent text selection on decorative elements */
+[data-drift],
+[data-ring],
+[data-letters],
+.hero-scroll-indicator,
+[aria-hidden="true"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ensure buttons and links are clickable */
+a,
+button,
+[role="button"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix for method section stations */
+[data-station] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Ensure skill chips are clickable */
+[data-agent-chip] {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Mobile menu should be on absolute top */
+#site-menu {
+  z-index: 9999;
+}
+
+/* Prevent achievement cards from interfering with each other's hover */
+[data-podium] {
+  pointer-events: auto;
+}
+
+[data-podium] article {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure deck cards don't overflow hero */
+.deck {
+  overflow: hidden;
+}
+
+/* Fix potential overlap in stats section */
+[data-tally] {
+  position: relative;
+  z-index: 2;
+}
+
+/* Background shapes should stay behind */
+[data-drift] {
+  z-index: 0;
+}
+
+/* Smooth scrolling anchor offset for fixed header */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Prevent flash of unstyled content */
+[data-nav-in],
+[data-hero-fade],
+[data-pop],
+[data-fade] {
+  will-change: opacity, transform;
+}
+
+/* Clearfix for floating elements */
+.wrap::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Ensure images don't overflow containers */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fix for potential text overflow */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Ensure buttons have proper hit area */
+button,
+[role="button"] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* Remove will-change for reduced motion */
+  * {
+    will-change: auto !important;
+  }
+}
+
+
+/* Adjust deck card images to fit horizontal screenshots properly */
+.deck-card {
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.deck-card img {
+  object-fit: contain !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: white;
+}
+
+/* ============================================================================
+   About Section Profile Card — balanced, zero-overlap layout
+   ============================================================================ */
+.about-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.about-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: var(--color-white);
+  border: 1px solid rgba(44, 46, 42, 0.08);
+  border-radius: clamp(22px, 3vw, 28px);
+  box-shadow: 0 10px 30px -14px rgba(30, 32, 27, 0.14);
+  overflow: hidden;
+  transition: box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.35s ease;
+}
+
+.about-profile-card:hover {
+  border-color: rgba(142, 212, 98, 0.55);
+  box-shadow: 0 16px 36px -14px rgba(30, 32, 27, 0.18);
+}
+
+.about-profile-media {
+  width: 112px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(142, 212, 98, 0.45);
+  background: #f8f7f3;
+}
+
+.about-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.about-profile-card:hover .about-profile-img {
+  transform: scale(1.04);
+}
+
+.about-profile-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.about-profile-name {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.about-profile-loc {
+  margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+  .about-profile-card {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .about-profile-media {
+    width: 92px;
+    height: 116px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-profile-card,
+  .about-profile-img {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,404 @@
+/* =========================================================================
+   Achievement Cards - Horizontal Scrolling Carousel with Photo Placeholders
+   Professional carousel design for celebration/prize distribution photos
+   ========================================================================= */
+
+/* Ensure #honors has vertical breathing room (py-24 isn't in compiled main.css) */
+#honors {
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+#honors .wrap>div:last-child {
+  margin-top: clamp(32px, 6vh, 64px);
+}
+
+/* Horizontal scroll container */
+[data-honors-strip] {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 0 2rem 0;
+  margin: 0 -1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Custom scrollbar styling */
+[data-honors-strip]::-webkit-scrollbar {
+  height: 8px;
+  margin-top: 1rem;
+}
+
+[data-honors-strip]::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+[data-honors-strip]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+[data-honors-strip]::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Firefox scrollbar */
+[data-honors-strip] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.5) transparent;
+}
+
+/* Individual achievement card - carousel item */
+[data-podium] {
+  flex-shrink: 0;
+  width: 85vw;
+  scroll-snap-align: start;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  [data-podium] {
+    width: 45vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-podium] {
+    width: 400px;
+  }
+}
+
+/* Show cards with animation on scroll */
+[data-podium].animate-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger animation delays */
+[data-podium]:nth-child(1) {
+  transition-delay: 0s;
+}
+
+[data-podium]:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+[data-podium]:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+[data-podium]:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+[data-podium]:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+[data-podium]:nth-child(6) {
+  transition-delay: 0.5s;
+}
+
+[data-podium]:nth-child(7) {
+  transition-delay: 0.6s;
+}
+
+/* Hover effect - lift and scale */
+[data-podium]:hover {
+  transform: translateY(-10px) scale(1.02);
+  z-index: 10;
+}
+
+/* Card styling with photo placeholder at top */
+[data-podium] article {
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Photo placeholder styling */
+[data-podium] article>div:first-child {
+  width: 100%;
+  height: 12rem;
+  background: linear-gradient(135deg, rgba(255, 112, 93, 0.15), rgba(142, 212, 98, 0.15));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px dashed rgba(142, 212, 98, 0.3);
+}
+
+[data-podium] article:hover>div:first-child {
+  transform: scale(1.02);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-color: rgba(142, 212, 98, 0.5);
+}
+
+/* SVG icon in photo placeholder */
+[data-podium] article>div:first-child svg {
+  width: 4rem;
+  height: 4rem;
+  color: rgba(26, 26, 26, 0.3);
+  transition: all 0.3s ease;
+}
+
+[data-podium] article:hover>div:first-child svg {
+  transform: scale(1.1);
+  color: rgba(142, 212, 98, 0.6);
+}
+
+/* Add subtle gradient overlay on hover */
+[data-podium] article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8ed462, #6bc24a, #8ed462);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-podium]:hover article::before {
+  opacity: 1;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Enhanced hover shadow */
+[data-podium]:hover article {
+  box-shadow:
+    0 20px 40px rgba(142, 212, 98, 0.15),
+    0 10px 20px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Better text hierarchy */
+[data-podium] h3 {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+  transition: color 0.3s ease;
+}
+
+[data-podium]:hover h3 {
+  color: #6bc24a;
+}
+
+[data-podium] .t-sm {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #666;
+}
+
+[data-podium] .t-micro {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Better badge styling - more rounded */
+[data-podium] [data-stamp],
+[data-podium] .bg-sandstone {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+[data-podium]:hover [data-stamp] {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 112, 93, 0.2);
+}
+
+[data-podium]:hover .bg-sandstone {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Position rank badge - animated */
+[data-podium] .t-heading-lg {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #1a1a1a;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+[data-podium]:hover .t-heading-lg {
+  transform: scale(1.1);
+}
+
+/* Stars and stamps - enhanced animations */
+[data-star],
+[data-stamp] {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  opacity: 1;
+}
+
+[data-podium]:hover [data-star] {
+  transform: scale(1.2) rotate(15deg);
+  opacity: 1;
+}
+
+[data-podium]:hover [data-stamp] {
+  transform: scale(1.05);
+}
+
+/* Star positioning fix */
+[data-star] {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(255, 112, 93, 0.3));
+}
+
+/* Badge container spacing */
+[data-podium] .flex-wrap {
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Add decorative corner elements */
+[data-podium] article::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at bottom right, rgba(142, 212, 98, 0.1) 0%, transparent 70%);
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-podium]:hover article::after {
+  opacity: 1;
+}
+
+/* Pulse animation for winner badges */
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+[data-podium] [data-stamp] {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+  [data-podium],
+  [data-podium] article,
+  [data-star],
+  [data-stamp] {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-podium]:hover {
+    transform: none !important;
+  }
+
+  [data-podium].animate-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  [data-honors-strip] {
+    gap: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  [data-podium] article {
+    min-height: 520px;
+    padding: 1.25rem;
+  }
+
+  [data-podium] article>div:first-child {
+    height: 10rem;
+  }
+
+  [data-podium] .t-heading-lg {
+    font-size: 2rem;
+  }
+
+  [data-podium] h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Focus states for accessibility */
+[data-podium]:focus-within article {
+  outline: 3px solid #8ed462;
+  outline-offset: 4px;
+}
+
+/* Scroll hint - subtle gradient fade at edges */
+[data-honors-root]::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 100%;
+  background: linear-gradient(to left, var(--color-grass), transparent);
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* Smooth scroll padding */
+html {
+  scroll-padding-top: 5rem;
+}

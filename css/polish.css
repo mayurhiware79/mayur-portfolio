@@ -1,0 +1,399 @@
+/* ========================================================================
+   Polish Enhancements
+   ======================================================================== */
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-grass, #4ade80);
+  z-index: 9999;
+  transform-origin: 0 0;
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-grass, #4ade80);
+  color: var(--color-ink, #1e201b);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: scale(1.1);
+}
+
+.back-to-top:active {
+  transform: scale(0.95);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-grass, #4ade80);
+  color: var(--color-ink, #1e201b);
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  z-index: 10000;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--color-coral, #ff6b6b);
+  outline-offset: 2px;
+}
+
+/* Enhanced Focus Rings */
+*:focus-visible {
+  outline: 2px solid var(--color-grass, #4ade80);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-grass, #4ade80);
+  outline-offset: 4px;
+}
+
+/* Recognition Strip Navigation Arrows */
+.recognition-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.recognition-strip-container {
+  position: relative;
+}
+
+.recognition-strip-container:hover .recognition-nav {
+  opacity: 1;
+}
+
+.recognition-nav:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.recognition-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.recognition-nav.prev {
+  left: 1rem;
+}
+
+.recognition-nav.next {
+  right: 1rem;
+}
+
+.recognition-nav svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-ink, #1e201b);
+}
+
+/* Hide empty photo placeholders on award cards */
+.pillow img[alt="Award photo placeholder"],
+.pillow img[src=""],
+.pillow img:not([src]) {
+  display: none;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+
+  .reading-progress,
+  .back-to-top,
+  .recognition-nav {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .recognition-nav {
+    display: none;
+  }
+
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Remove scroll animations from "What I take on" section - keep only hover effects */
+[data-offer-line],
+[data-offer-cta] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Navbar visibility fix - transparent on hero, solid background after scroll */
+header {
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* When on hero section - completely transparent, no background */
+html.on-hero header {
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* When scrolled past hero - solid background with blur for clarity */
+html:not(.on-hero) header {
+  background-color: rgba(30, 32, 27, 0.95) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure text is always visible on hero (white/light text) */
+html.on-hero header a,
+html.on-hero header button {
+  color: rgba(255, 255, 255, 0.95) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* After scroll - ensure contrast */
+html:not(.on-hero) header a,
+html:not(.on-hero) header button {
+  color: rgba(255, 253, 250, 0.95) !important;
+  text-shadow: none;
+}
+
+/* For light sections, use light background */
+html:not(.on-hero) [data-dock-night="false"]~header,
+html:not(.on-hero) header[style*="cream"] {
+  background-color: rgba(255, 253, 250, 0.95) !important;
+}
+
+html:not(.on-hero) [data-dock-night="false"]~header a,
+html:not(.on-hero) [data-dock-night="false"]~header button,
+html:not(.on-hero) header[style*="cream"] a,
+html:not(.on-hero) header[style*="cream"] button {
+  color: rgba(30, 32, 27, 0.9) !important;
+}
+
+/* Fix method road stations - remove movement on hover, keep only scale and glow */
+[data-station]:hover {
+  transform: translate(-50%, -50%) scale(1.05) !important;
+  box-shadow: 0 8px 24px rgba(142, 212, 98, 0.25);
+}
+
+/* Smooth transition for all stations */
+[data-station] {
+  transition: all 0.3s ease;
+}
+
+/* Fix navbar alignment - ensure all items are perfectly centered */
+header .wrap {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between;
+  height: 64px;
+}
+
+header .wrap>a,
+header .wrap>nav,
+header .wrap>button {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure nav links are centered */
+header nav ul {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header nav ul li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+header nav ul li a {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+}
+
+/* Mobile menu button alignment */
+header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Name/logo alignment */
+header .wrap>a[href="#top"] {
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Hide burger menu on desktop - only show on mobile */
+header button[aria-label="Open menu"] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  header button[aria-label="Open menu"] {
+    display: flex;
+  }
+
+  header nav[aria-label="Site"] {
+    display: none;
+  }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+
+  /* Better spacing on mobile */
+  .wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  /* Hero adjustments */
+  .hero-gradient {
+    min-height: 100vh;
+  }
+
+  /* Readable text sizes on mobile */
+  .t-heading {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+  }
+
+  .t-heading-lg {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+  }
+
+  .t-heading-sm {
+    font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+  }
+
+  /* Competition cards - better mobile layout */
+  [data-podium="true"] {
+    width: 90vw !important;
+    min-width: 90vw;
+  }
+
+  /* Better touch targets */
+  .pill,
+  button,
+  a[data-magnet] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Mobile navigation improvements */
+  header {
+    height: 56px;
+  }
+
+  header .wrap {
+    height: 56px;
+  }
+
+  /* Skill badges wrap better on mobile */
+  [data-tech-badge] {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.875rem;
+  }
+
+  /* Recognition strip better scrolling */
+  [data-honors-strip] {
+    scroll-padding: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Back to top button smaller on mobile */
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Better mobile menu spacing */
+  .social-sidebar {
+    display: none;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .wrap {
+    max-width: 90%;
+  }
+}

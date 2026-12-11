@@ -1,0 +1,12 @@
+{
+  "name": "mayur-portfolio",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Static portfolio site (HTML/CSS/JS + GSAP)",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000",
+    "build": "echo \"No build step: this is a static site. Deploy this folder as-is.\"",
+    "generate:case-studies": "node tools/create_case_studies.js"
+  }
+}

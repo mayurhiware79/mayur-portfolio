@@ -1,0 +1,195 @@
+/* =========================================================================
+   Clean Tech Stack Animation - Anti-Slop Compliant
+   Simple, clear, and easily visible animations
+   ========================================================================= */
+
+/* Tech stack container */
+.tech-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .tech-stack-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* Individual tech card */
+.tech-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.tech-card:hover::before {
+  left: 100%;
+}
+
+.tech-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(142, 212, 98, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Tech icon/name */
+.tech-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #f5f1e4;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+/* Tech category label */
+.tech-category {
+  font-size: 0.75rem;
+  color: rgba(245, 241, 228, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* Proficiency indicator (optional visual) */
+.tech-level {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.tech-level-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #8ed462;
+  border-radius: 1px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animation on scroll into view */
+.tech-card[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.tech-card[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation delays */
+.tech-card:nth-child(1) { animation-delay: 0s; }
+.tech-card:nth-child(2) { animation-delay: 0.05s; }
+.tech-card:nth-child(3) { animation-delay: 0.1s; }
+.tech-card:nth-child(4) { animation-delay: 0.15s; }
+.tech-card:nth-child(5) { animation-delay: 0.2s; }
+.tech-card:nth-child(6) { animation-delay: 0.25s; }
+.tech-card:nth-child(7) { animation-delay: 0.3s; }
+.tech-card:nth-child(8) { animation-delay: 0.35s; }
+.tech-card:nth-child(9) { animation-delay: 0.4s; }
+.tech-card:nth-child(10) { animation-delay: 0.45s; }
+.tech-card:nth-child(11) { animation-delay: 0.5s; }
+.tech-card:nth-child(12) { animation-delay: 0.55s; }
+
+/* Hover glow effect */
+.tech-card:hover .tech-name {
+  color: #8ed462;
+  text-shadow: 0 0 10px rgba(142, 212, 98, 0.3);
+}
+
+/* Focus states for accessibility */
+.tech-card:focus-visible {
+  outline: 3px solid #5271ba;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tech-card,
+  .tech-card::before,
+  .tech-level-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tech-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .tech-stack-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  .tech-card {
+    padding: 1rem 0.75rem;
+  }
+
+  .tech-name {
+    font-size: 0.875rem;
+  }
+
+  .tech-category {
+    font-size: 0.6875rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .tech-card {
+    break-inside: avoid;
+    border: 1px solid #000;
+    background: #fff;
+  }
+
+  .tech-name {
+    color: #000;
+  }
+
+  .tech-category {
+    color: #666;
+  }
+}
